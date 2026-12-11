@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "Atletica 2",
+  "short_name": "Atletica 2",
+  "description": "Atletica 2 — каркас приложения клубов",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F0E0C",
+  "theme_color": "#0F0E0C",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    { "src": "pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "pwa/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Пропуск",
+      "short_name": "Пропуск",
+      "url": "./?go=pass",
+      "icons": [{ "src": "pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Atletica 2</title>
+<!-- PWA:BEGIN -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0F0E0C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Atletica 2">
+<meta name="application-name" content="Atletica 2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="pwa/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="pwa/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="pwa/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-17promax-16promax-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-air-1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-17-17pro-16pro-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-16plus-15promax-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-16-15-15pro-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-16e-14-13-12-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-14plus-13promax-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-mini-x-11pro-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-11promax-xsmax-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-iphone-11-xr-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-iphone-se-8-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-8plus-1242x2208.png">
+<script src="js/pwa-register.js" defer></script>
+<!-- PWA:END -->
+<style>
+  html, body { margin: 0; height: 100%; background: #0F0E0C; color: #F4F0EA;
+    font-family: system-ui, -apple-system, sans-serif; -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; overscroll-behavior: none; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom); box-sizing: border-box; text-align: center; }
+  h1 { font-size: 30px; letter-spacing: 0.01em; margin: 0; color: #FDDF40; font-weight: 700; }
+  p { margin: 0; font-size: 15px; opacity: .75; }
+  #log { font: 12px/1.5 monospace; opacity: .55; white-space: pre-wrap; min-height: 4em; }
+</style>
+</head>
+<body>
+  <h1>Atletica 2 — каркас</h1>
+  <p>Время сборки: <span id="bt">2026-12-11 09:51</span></p>
+  <div id="log"></div>
+<script>
+  var log = function (s) { var el = document.getElementById('log'); el.textContent = s + '\n' + el.textContent; };
+  var P = (window.Capacitor && window.Capacitor.Plugins) || {};
+  var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  log((native ? 'оболочка' : 'браузер') + '; плагины: ' + ['App', 'Haptics', 'Keyboard', 'Share', 'Geolocation', 'StatusBar', 'SplashScreen']
+    .map(function (n) { return n + (P[n] ? '+' : '-'); }).join(' '));
+  if (/[?&]go=pass/.test(location.search)) log('ярлык PWA: go=pass');
+  if (P.App) {
+    P.App.addListener('appUrlOpen', function (ev) { log('appUrlOpen: ' + ev.url); });
+  }
+  if (P.SplashScreen) { P.SplashScreen.hide(); }
+</script>
+</body>
+</html>
