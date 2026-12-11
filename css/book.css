@@ -139,7 +139,7 @@ html[data-side="women"] .tr-tags span{background:var(--s2)}
 .bk-days-s{margin-bottom:6px}
 .bk-days-s .bk-day{background:var(--s2)}
 html[data-side="women"] .bk-days-s .bk-day{background:var(--s2)}
-.bk-days-s .bk-day.is-on{background:var(--t1)}
+.bk-days-s .bk-day.is-on,html[data-side="women"] .bk-days-s .bk-day.is-on{background:var(--t1)}
 .bk-days-s .bk-day.is-none{opacity:.45}
 .bk-part{padding:0 var(--pad);margin-top:14px}
 .bk-part h3{font-weight:540;font-size:13px;color:var(--t2);margin-bottom:8px}
@@ -216,5 +216,5 @@ html[data-side="women"] .bk-undo button{background:var(--y)}
 .screen[data-screen="bookings"]>.scroll,.screen[data-screen="trainers"]>.scroll{padding-bottom:calc(var(--sab) + var(--dock-h) + 40px)}
 
 .bk-day:first-child{width:76px}
-.bk-past{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 4px;margin-bottom:4px;font-weight:500;font-size:14.5px;color:var(--t2);text-align:left}
-.bk-past .row-ch{width:18px;height:18px}
+button.bk-past{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 4px;margin-bottom:4px;font-weight:500;font-size:14.5px;color:var(--t2);text-align:left}
+button.bk-past .row-ch{width:18px;height:18px}
