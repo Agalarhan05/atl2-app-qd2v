@@ -1,0 +1,216 @@
+/* Касса: конфигуратор покупки с итогом внизу, лист оплаты с удержанием и выдачей карты, платежи, подтверждение оплаты. */
+
+/* ── конфигуратор */
+.buy{padding-bottom:4px}
+.buy>.sec:first-child{margin-top:12px}
+.buy .sec{margin-top:30px}
+
+/* клубы: плитки во всю ширину, выбранный обведён */
+.bclubs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bclubs.n2{grid-template-columns:repeat(2,1fr)}
+.bclub{min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+.bclub-ph{position:relative;display:block;height:74px;border-radius:var(--r-m);overflow:hidden;background:var(--s2);margin-bottom:7px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .2s var(--e-out)}
+.bclub-ph img{transition:opacity .25s}
+.bclub:not(.is-on) .bclub-ph img{opacity:.55}
+html[data-side="women"] .bclub:not(.is-on) .bclub-ph img{opacity:.7}
+.bclub.is-on .bclub-ph{outline-color:var(--t1)}
+.bclub.is-down .bclub-ph{transform:scale(.97)}
+.bclub-ok{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--t1);color:var(--bg);display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--e-out)}
+.bclub-ok svg{width:14px;height:14px}
+.bclub.is-on .bclub-ok{transform:none}
+.bclub b{font-weight:600;font-size:15.5px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bclub:not(.is-on) b{color:var(--t2)}
+.bclub-p{font-weight:480;font-size:12.5px;color:var(--t2);line-height:1.25}
+.bclub-line{margin-top:12px}
+
+/* сетевой абонемент: строка в конце, оформляет администратор */
+.bnet{display:flex;flex-direction:column;gap:12px;padding:15px 16px;border-radius:var(--r-l);background:var(--s1)}
+.bnet-t{display:flex;flex-direction:column;gap:3px}
+.bnet-t b{font-weight:600;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
+.bnet-t span{font-weight:480;font-size:14px;color:var(--t2);line-height:1.3}
+.bnet-f{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bnet-f em{min-width:0;font-style:normal;font-weight:500;font-size:13px;color:var(--t3);line-height:1.3}
+.bnet-b{flex:none;padding:0 14px}
+.bnet-done{flex:none;width:32px;height:32px;border-radius:50%;background:var(--t1);color:var(--bg);display:grid;place-items:center}
+.bnet-done svg{width:18px;height:18px}
+
+/* клуб продления: неизменный */
+.bfixed{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:var(--r-l);background:var(--s1)}
+.bfixed-ph{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--s2)}
+.bfixed-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bfixed-t b{font-weight:600;font-size:16.5px;letter-spacing:-.012em}
+.bfixed-t span{font-weight:480;font-size:13.5px;color:var(--t2);line-height:1.3}
+
+/* сроки: плитки с ценой за месяц, под ними сумма и то, что даёт срок */
+.buy .bsec-terms{margin-top:22px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tiles.n5,.tiles.n6{grid-template-columns:repeat(3,1fr)}
+.tiles.n3{grid-template-columns:repeat(3,1fr)}
+.tile{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:11px 10px 10px 12px;border-radius:var(--r-m);background:var(--s1);text-align:left;transition:background-color .18s,color .18s,transform .2s var(--e-out)}
+.tile b{font-weight:620;font-size:26px;line-height:1;letter-spacing:-.03em}
+.tile span{font-weight:520;font-size:12.5px;color:var(--t2);line-height:1.25;transition:color .18s}
+.tile em{font-style:normal;margin-top:7px;font-weight:520;font-size:12px;letter-spacing:-.01em;color:var(--t2);white-space:nowrap;transition:color .18s}
+.tile.is-on{background:var(--t1);color:var(--bg)}
+.tile.is-on span,.tile.is-on em{color:var(--bg);opacity:.72}
+.tile.is-down{transform:scale(.95)}
+.bprice{margin-top:22px}
+.bprice-sum{display:block;font-weight:640;font-size:54px;line-height:1;letter-spacing:-.045em}
+.bprice-m{margin-top:8px;font-weight:580;font-size:17px;letter-spacing:-.015em}
+.bterm .t-foot{margin-top:3px}
+.perks{display:flex;flex-direction:column;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.perks li{display:flex;align-items:flex-start;gap:12px}
+.perks svg{flex:none;width:20px;height:20px;margin-top:0;color:var(--t2)}
+.perks li>span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.perks b{font-weight:540;font-size:15.5px;line-height:1.3}
+.perks em{font-style:normal;font-weight:480;font-size:13px;color:var(--t2)}
+.perks li.is-muted b{font-weight:480;color:var(--t2)}
+.perks li.is-muted svg{color:var(--t3)}
+
+/* начало: лента на 14 дней */
+.bdays{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding:0 var(--pad)}
+.bday{flex:none;width:54px;height:64px;border-radius:var(--r-m);background:var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;scroll-snap-align:start;
+  transition:background-color .18s,color .18s,transform .2s var(--e-out)}
+.bday:first-child{width:78px}
+.bday span{font-weight:520;font-size:12px;color:var(--t2);transition:color .18s}
+.bday b{font-weight:600;font-size:19px;letter-spacing:-.02em}
+.bday.is-other b{color:var(--t3)}
+.bday.is-on{background:var(--t1);color:var(--bg)}
+.bday.is-on span,.bday.is-on b{color:var(--bg)}
+.bday.is-down{transform:scale(.94)}
+.bphrase{margin-top:14px;font-weight:560}
+[data-start] p+p,.bnote p+p{margin-top:5px}
+
+.bnote{padding:15px 16px;border-radius:var(--r-l);background:var(--s1)}
+.bnote .bphrase{margin-top:0}
+.bnote.is-warn{background:none;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.bnote .btn{margin-top:12px}
+.bafter{margin-top:10px;padding:0 4px}
+.bsec-single .group{margin-bottom:10px}
+.tag{flex:none;padding:4px 9px;border-radius:var(--r-xs);background:var(--t1);color:var(--bg);font-weight:560;font-size:12px}
+
+/* что входит */
+.inc .row,.inc-ext .row{min-height:48px;padding:11px 16px}
+.inc .row-t,.inc-ext .row-t{font-weight:500;font-size:15px;white-space:normal}
+.inc-more .row-t,.inc-ext>.row:first-child .row-t{font-weight:560}
+.inc-more .row-t{color:var(--t2)}
+.inc-ext{margin-top:10px}
+
+.radio+.row-ch{display:none}
+.group .row>.radio{margin-left:4px}
+
+/* итог внизу: сумма и кнопка меняются на лету */
+.buy-scr .foot{padding-top:10px}
+.btotal{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 2px 12px}
+.btotal-sum{flex:none;font-weight:620;font-size:30px;line-height:1;letter-spacing:-.04em}
+.btotal[hidden]{display:none}
+.btotal-l{min-width:0;font-weight:500;font-size:14px;line-height:1.25;color:var(--t2);text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.boff{display:flex;align-items:center;gap:8px;padding:0 2px 10px;font-weight:500;font-size:13px;color:var(--t2);line-height:1.3}
+.boff[hidden]{display:none}
+.boff svg{flex:none;width:16px;height:16px}
+
+/* ── лист оплаты */
+.pay-sheet .sheet-head.pay-head{padding-top:6px;padding-bottom:18px}
+.pay-amt{display:block;margin-top:4px;font-weight:620;font-size:46px;line-height:1.02;letter-spacing:-.05em}
+.kv{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;min-height:52px;padding:14px 16px;text-align:left}
+.kv+.kv::before,.pay-methods::before{content:"";position:absolute;left:16px;right:0;top:0;height:1px;background:var(--line)}
+.kv>span{flex:none;font-weight:480;font-size:15px;color:var(--t2)}
+.kv>b{min-width:0;font-weight:540;font-size:15.5px;text-align:right;line-height:1.35}
+button.kv{transition:background-color .15s}
+button.kv.is-down{background:var(--s3)}
+button.kv>b{flex:1}
+button.kv .row-ch{align-self:center;margin-left:-6px}
+.pay-methods{position:relative}
+.pay-methods .row{min-height:52px}
+.pay-show{display:flex;align-items:center;gap:8px;margin-top:14px;padding:0 4px;font-weight:500;font-size:13px;color:var(--t2);line-height:1.3}
+.pay-show svg{flex:none;width:16px;height:16px}
+.is-busy .sheet-dim,.is-busy .sheet-grab{pointer-events:none}
+
+/* кнопка удержания: заполнение идёт за пальцем */
+.hold{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:0 20px;border-radius:var(--r-m);overflow:hidden;
+  background:var(--y);color:var(--on-y);font-weight:600;font-size:17px;letter-spacing:-.015em;touch-action:none;-webkit-user-select:none;user-select:none;
+  transition:transform .3s var(--e-out)}
+.hold.is-holding{transform:scale(.985)}
+.hold-fill{position:absolute;inset:0;background:rgba(20,19,16,.17);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.hold-t{position:relative;display:flex;align-items:center;gap:10px;pointer-events:none}
+.hold-run{position:absolute;left:0;bottom:0;width:34%;height:3px;background:var(--on-y);opacity:0;transform:translateX(-100%);pointer-events:none}
+.hold.is-bank{transform:none}
+.hold.is-bank .hold-fill{background:rgba(20,19,16,.08)}
+.hold.is-bank .hold-run{opacity:.6;animation:holdRun .9s cubic-bezier(.45,0,.2,1) infinite}
+.hold.is-bank .hold-t::before{content:"";width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(20,19,16,.22);border:2px solid transparent;border-top-color:var(--on-y);margin:-2px;animation:spin .7s linear infinite}
+@keyframes holdRun{to{transform:translateX(300%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* выдача карты */
+.pay-done{padding-top:6px}
+.issue{padding:2px 0 0}
+.issue-card{transform-origin:50% 50%;will-change:transform}
+.issue .ccard-who b{max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pay-done-t{margin-top:20px}
+.pay-done-t h2{display:flex;align-items:center;gap:10px}
+.pay-ok{flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);color:#0F0E0C;display:grid;place-items:center;animation:payok .5s var(--e-out) .5s both}
+.pay-ok svg{width:16px;height:16px;stroke-width:2.4}
+@keyframes payok{from{transform:scale(0)}}
+.pay-done-t p{padding-left:36px}
+.pay-got{margin-top:16px;background:var(--s2)}
+html[data-side="women"] .pay-got{background:var(--s1)}
+.pay-got.rise>*{animation-delay:.42s}
+.pay-done-f .btn-line{margin-top:8px}
+.pay-done-t p{margin-top:4px}
+.pay-conf{display:flex;align-items:center;gap:10px;width:100%;margin-top:18px;padding:13px 12px 13px 14px;border-radius:var(--r-m);background:var(--s2);text-align:left;
+  font-weight:500;font-size:14px;color:var(--t2);transition:transform .22s var(--e-out)}
+.pay-conf>span{flex:1;min-width:0}
+.pay-conf>svg:first-child{flex:none;width:20px;height:20px;color:var(--t2)}
+.pay-conf.is-down{transform:scale(.98)}
+.pay-done-t.rise>*{animation-delay:.3s}
+.pay-done-t.rise>*:nth-child(2){animation-delay:.36s}
+.pay-done-t.rise>*:nth-child(3){animation-delay:.42s}
+.pay-done-f.rise>*{animation-delay:.46s}
+.pay-done-f.rise>*:nth-child(2){animation-delay:.5s}
+.rise.is-skip>*{animation:none!important}
+.pay-done+.sheet-foot{box-shadow:none}
+
+/* отказ банка */
+.pay-fail{padding-top:16px;text-align:center}
+.pay-fail-ic{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--s2);color:var(--alert)}
+.pay-fail-ic svg{width:30px;height:30px}
+.pay-fail p{margin-top:8px;text-wrap:pretty}
+.pay-fail+.sheet-foot{box-shadow:none}
+
+/* новая карта */
+.card-sheet .field{background:var(--s2)}
+.addc-ic{flex:none;display:grid;place-items:center;color:var(--t2)}
+.addc-ic svg{width:22px;height:22px}
+.addc-f input{letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.addc-brand{flex:none;font-weight:600;font-size:14px;color:var(--t2)}
+
+/* ── платежи */
+.pays .sec-h span{font-weight:520}
+.pay-row{gap:12px}
+.pay-row .row-t{font-size:15.5px}
+.pay-row-ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;color:var(--t1)}
+html[data-side="women"] .pay-row-ic{background:var(--s3)}
+.pay-row-ic svg{width:20px;height:20px}
+.pay-row .row-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pay-row .row-s+.row-s{margin-top:-1px}
+.pay-row-v{align-self:flex-start;padding-top:2px}
+.pay-row-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.pay-row-v b{font-weight:600;font-size:16px;letter-spacing:-.015em}
+.pay-row-v span{font-weight:480;font-size:12.5px;color:var(--t2)}
+.pays-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-top:40px}
+.pays-empty-ic{width:72px;height:72px;border-radius:50%;background:var(--s1);display:grid;place-items:center;color:var(--t2);margin-bottom:8px}
+.pays-empty-ic svg{width:32px;height:32px}
+.pays-empty p{max-width:300px;text-wrap:pretty}
+
+/* ── подтверждение оплаты */
+.rcpt{margin-top:8px}
+.rcpt-doc{background:var(--s1);border-radius:var(--r-xl);padding:22px 0 6px;overflow:hidden}
+.rcpt-top{display:flex;align-items:center;gap:8px;padding:0 20px}
+.rcpt-ok{flex:none;width:24px;height:24px;border-radius:50%;background:var(--t1);color:var(--bg);display:grid;place-items:center}
+.rcpt-ok svg{width:15px;height:15px}
+.rcpt-sum{display:block;padding:0 20px;margin-top:14px;font-weight:620;font-size:52px;line-height:1;letter-spacing:-.05em}
+.rcpt-what{padding:0 20px;margin-top:8px}
+.rcpt-rows{position:relative;margin-top:20px;border-top:1px solid var(--line)}
+.rcpt-rows .kv{padding:14px 20px}
+.rcpt-rows .kv+.kv::before{left:20px}
+.rcpt .btn svg{width:20px;height:20px}
+@media (max-width:370px){.bnet-f{flex-wrap:wrap;gap:8px}.bnet-f em{width:100%}.issue .ccard-num b{font-size:40px}.bclub-ph{height:66px}.tile b{font-size:23px}.tile{padding-left:10px}.tile em{font-size:11.5px}.bprice-sum{font-size:48px}.pay-amt{font-size:40px}.rcpt-sum{font-size:46px}.btotal-sum{font-size:27px}}

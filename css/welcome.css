@@ -1,0 +1,147 @@
+/* Знакомство и вход; документы клуба. */
+
+/* смена стороны на глазах: цвета переливаются, формы не двигаются */
+html.side-anim *,html.side-anim *::before,html.side-anim *::after{transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease,fill .5s ease,stroke .5s ease!important}
+html.side-anim,html.side-anim body,html.side-anim #app,html.side-anim #stage{transition:background-color .5s ease!important}
+
+/* кнопка в ожидании ответа: ход внутри, интерфейс не блокируется */
+.btn.is-busy{pointer-events:none;color:transparent!important;position:relative}
+.btn.is-busy>*{opacity:0}
+.btn.is-busy::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.5px solid var(--t1);border-right-color:transparent;animation:wlSpin .7s linear infinite}
+.btn-y.is-busy::after{border-color:var(--on-y);border-right-color:transparent}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
+
+.wl-screen{background:var(--bg)}
+.wl{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.wl-step{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;background:var(--bg);will-change:transform}
+.wl-step+.wl-step{box-shadow:-1px 0 0 var(--line),-18px 0 40px rgba(0,0,0,.18)}
+.wl-form{padding-bottom:var(--kb)}
+
+/* ── знакомство */
+.wl-intro{padding-top:var(--sat)}
+.wl-top{flex:none;height:72px;display:flex;align-items:center;padding:0 var(--pad)}
+.wl-logo{width:56px;color:var(--t1)}
+.wl-pager{flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
+.wl-track{display:flex;height:100%;will-change:transform}
+.wl-page{flex:none;width:100%;height:100%;display:flex;flex-direction:column;padding:0 var(--pad)}
+.wl-obj{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:18px;will-change:transform;transform-origin:50% 60%}
+.wl-txt{flex:none;min-height:172px}
+.wl-say{font-weight:620;font-size:31px;line-height:1.12;letter-spacing:-.034em;text-wrap:balance}
+.wl-sub{margin-top:12px;font-weight:480;font-size:17px;line-height:1.42;color:var(--t2);text-wrap:pretty;max-width:34ch}
+.wl-dots{flex:none;display:flex;justify-content:center;gap:0;padding:2px 0 4px}
+.wl-dot{width:30px;height:30px;display:grid;place-items:center}
+.wl-dot i{display:block;height:6px;width:calc(6px + 14px * var(--k,0));border-radius:3px;background:var(--t1);opacity:calc(.22 + .78 * var(--k,0))}
+.wl-foot{flex:none;padding:6px var(--pad) calc(max(var(--sab),12px) + 4px)}
+.wl-foot .btn+.btn{margin-top:2px}
+
+/* предмет 1: карта и её запас */
+.wl-obj .ccard{box-shadow:var(--shadow-float)}
+.wl-pk{display:flex;justify-content:center;gap:22px;margin-top:16px;color:var(--t2);font-weight:540;font-size:13.5px}
+.wl-pk span{display:flex;align-items:center;gap:6px}
+.wl-pk svg{width:18px;height:18px}
+
+/* предмет 2: пропуск — жёлтая карта с кодом */
+.wl-pass{display:flex;gap:16px;aspect-ratio:86/54;width:100%;border-radius:var(--r-l);background:#1C1A16;color:#F6F3EC;padding:16px;box-shadow:inset 0 0 0 1px rgba(246,243,236,.1),var(--shadow-float)}
+.wl-pass-qr{flex:none;width:44%;align-self:center;aspect-ratio:1;border-radius:14px;background:#F8F5EF;color:#141310;padding:7px}
+.wl-qr-svg{width:100%;height:100%}
+.wl-pass-r{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0}
+.wl-pass-logo{width:88px;color:#F6F3EC}
+.wl-pass-who{display:flex;flex-direction:column;gap:1px}
+.wl-pass-who b{font-weight:600;font-size:18px;letter-spacing:-.015em}
+.wl-pass-who span{font-weight:520;font-size:13px;opacity:.62}
+.wl-pass-code b{display:block;font-weight:600;font-size:30px;line-height:1;letter-spacing:-.01em}
+.wl-pass-bar{display:block;height:3px;border-radius:2px;background:rgba(246,243,236,.16);margin-top:9px;overflow:hidden}
+.wl-pass-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;transition:transform 1s linear}
+.wl-obj-cap{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:16px;color:var(--t2);font-size:13.5px;font-weight:540}
+.wl-obj-cap svg{width:17px;height:17px}
+
+/* предмет 3: зал по часам */
+.wl-hall{background:var(--s1);border-radius:var(--r-l);padding:16px 16px 12px}
+html[data-side="women"] .wl-hall{background:var(--s2)}
+.wl-hall-h{display:flex;align-items:center;gap:12px}
+.wl-hall-ph{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--s2)}
+.wl-hall-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wl-hall-t b{font-weight:600;font-size:17px;letter-spacing:-.015em}
+.wl-hall-t span{font-weight:500;font-size:13.5px;color:var(--t2)}
+.wl-hall-now{flex:none;font-weight:540;font-size:13.5px;color:var(--t2);font-variant-numeric:tabular-nums}
+.wl-hall-now.is-live{color:var(--t1)}
+.wl-hall-chart{margin-top:14px}
+
+/* ── шаги входа */
+.wl-bar{flex:none}
+.wl-form .scroll{padding-bottom:24px}
+.wl-lead{margin-top:8px;text-wrap:pretty}
+.wl-sec{margin-top:18px}
+.wl-sec2{margin-top:30px}
+.wl-phone{gap:12px}
+.wl-cc{flex:none;font-weight:560;font-size:17px;color:var(--t2);padding-right:12px;border-right:1px solid var(--line-2);line-height:24px}
+.wl-ffoot{padding-top:10px}
+html.kb-open .wl-ffoot{padding-bottom:10px}
+.wl-link{display:inline;padding:0;font:inherit;font-weight:560;color:var(--t1);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;text-align:left}
+.wl-link.is-down{opacity:.6}
+
+/* код: четыре ячейки над одним настоящим полем (автозаполнение из SMS и вставка работают как обычно) */
+.wl-code{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:320px}
+.wl-code-in{position:absolute;inset:0;width:100%;height:100%;opacity:.001;font-size:16px;color:transparent;caret-color:transparent;z-index:2;letter-spacing:40px}
+.wl-cell{height:66px;border-radius:var(--r-m);background:var(--s1);display:grid;place-items:center;font-weight:600;font-size:30px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .18s,background .18s,transform .25s var(--e-out);position:relative}
+html[data-side="women"] .wl-cell{background:var(--s2)}
+.wl-cell.is-full{animation:wlPop .28s var(--e-out)}
+.wl-cell.is-cur{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.wl-cell.is-cur:empty::after{content:"";width:2px;height:28px;border-radius:1px;background:var(--acc);animation:wlCaret 1s steps(1) infinite}
+.wl-code.is-bad .wl-cell{box-shadow:inset 0 0 0 1.5px var(--alert)}
+@keyframes wlCaret{50%{opacity:0}}
+@keyframes wlPop{from{transform:scale(.92)}}
+.is-shake{animation:wlShake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes wlShake{15%{transform:translateX(-7px)}35%{transform:translateX(6px)}55%{transform:translateX(-4px)}75%{transform:translateX(2px)}}
+.wl-note{margin-top:14px;font-size:13.5px;font-weight:500;color:var(--t2);padding:0 2px}
+.wl-resend{display:block;margin-top:6px;min-height:44px;padding:0 2px;font-weight:560;font-size:15px;color:var(--t1)}
+.wl-resend:disabled{color:var(--t3)}
+.wl-nocode{margin-top:0;color:var(--t2);font-weight:520}
+
+/* выбор зала: два крупных варианта, тема меняется сразу */
+.wl-sides{display:grid;gap:10px;margin-top:12px}
+.wl-sides.is-first{margin-top:22px}
+.wl-side{display:flex;align-items:center;gap:14px;width:100%;min-height:80px;padding:14px 16px;border-radius:var(--r-l);background:var(--s1);box-shadow:inset 0 0 0 1.5px transparent;text-align:left;transition:box-shadow .2s,transform .22s var(--e-out)}
+html[data-side="women"] .wl-side{background:var(--s2)}
+.wl-side.is-on{box-shadow:inset 0 0 0 2px var(--t1)}
+.wl-sw{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.wl-sw>i{display:block;width:14px;height:14px;border-radius:50%}
+.wl-sw-men{background:#0F0E0C;box-shadow:inset 0 0 0 1px rgba(246,243,236,.18)}
+.wl-sw-men>i{background:#FDDF40}
+.wl-sw-women{background:#F4F0EA;box-shadow:inset 0 0 0 1px rgba(20,19,16,.14)}
+.wl-sw-women>i{background:#141310;box-shadow:0 0 0 3px #FDDF40}
+.wl-side-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wl-side-t b{font-weight:600;font-size:17px;letter-spacing:-.015em}
+.wl-side-t span{font-weight:500;font-size:13.5px;color:var(--t2)}
+.wl-tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--t1);color:var(--bg);display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .2s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.wl-tick svg{width:16px;height:16px}
+.wl-side.is-on .wl-tick{opacity:1;transform:none}
+.wl-side-hint{padding:0 var(--pad)}
+.wl-consent{padding:18px var(--pad) 0;font-size:13px;font-weight:480;line-height:1.5;color:var(--t2)}
+.wl-consent .wl-link{font-weight:540;color:var(--t2)}
+
+@media (max-width:370px){.wl-say{font-size:27px}.wl-txt{min-height:160px}.wl-top{height:60px}.wl-cell{height:60px}}
+@media (max-height:760px){.wl-say{font-size:27px}.wl-sub{font-size:16px}.wl-txt{min-height:150px}.wl-top{height:58px}.wl-pk{margin-top:12px}.wl-obj-cap{margin-top:12px}}
+
+/* ── документы */
+.doc-wrap{margin-top:4px}
+.doc{-webkit-user-select:text;user-select:text;color:var(--t1)}
+.doc h2{font-weight:620;font-size:19px;line-height:1.25;letter-spacing:-.015em;margin:28px 0 10px}
+.doc h3,.doc h4{font-weight:600;font-size:16.5px;margin:20px 0 8px}
+.doc p{font-size:15.5px;line-height:1.58;margin:0 0 10px;color:var(--t1)}
+.doc ul,.doc ol{margin:0 0 12px;padding:0}
+.doc li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.55;margin:6px 0}
+.doc li::before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--t3)}
+.doc strong,.doc b{font-weight:620}
+.doc-tw{overflow-x:auto;margin:12px calc(var(--pad) * -1);padding:0 var(--pad)}
+.doc table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:520px}
+.doc th,.doc td{border:1px solid var(--line-2);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{font-weight:600;background:var(--s1)}
+.doc-a{display:inline;padding:0;font:inherit;color:var(--t1);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.doc-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:56px 12px}
+.doc-empty>svg{width:30px;height:30px;color:var(--t2);margin-bottom:4px}
+.doc-empty .btn{margin-top:6px}
+.doc-sheet .sheet-head{padding-right:60px}
+.doc-sheet .sheet-body{padding-top:4px}
+
+.btn.is-wait{opacity:.42}

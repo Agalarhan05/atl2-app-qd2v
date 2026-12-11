@@ -1,0 +1,48 @@
+/* Экран «Сегодня». Остальные экраны — в своих файлах (buy.css, clubs.css, book.css, form.css, profile.css, ask.css, pass.css). */
+.home{padding-top:var(--sat)}
+.home-top{display:flex;align-items:center;gap:2px;height:56px;padding:0 10px 0 var(--pad)}
+.say{display:block;width:100%;padding:10px var(--pad) 0;text-align:left}
+.say .t-title{font-size:30px;line-height:1.14;letter-spacing:-.032em;text-wrap:pretty;transition:opacity .15s}
+.say .t-title span{display:block;color:var(--t-soft)}
+.mb-say h1 span,.bk-say .t-title span{display:block}
+.say.is-down .t-title{opacity:.6}
+.home-card{margin-top:22px}
+.pockets .act em{font-style:normal;font-weight:500;font-size:12px;color:var(--t3);margin-top:-5px;white-space:nowrap}
+.pockets .act.is-off i{color:var(--t4)}
+.pockets .act.is-off span{color:var(--t3)}
+
+.hall{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.hall-ph{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--s2)}
+.hall-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hall-t b{font-weight:600;font-size:17px;letter-spacing:-.015em}
+.hall-t span{font-weight:500;font-size:13.5px;color:var(--t2)}
+.hall-now{flex:none;font-weight:540;font-size:13.5px;color:var(--t2);font-variant-numeric:tabular-nums}
+.hall-now.is-live{color:var(--t1)}
+.hall-chart{margin-top:10px}
+.hall-none{margin-top:12px}
+
+.nextb,.weekb{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:var(--r-l);background:var(--s1);text-align:left}
+.nextb-d{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;height:52px;padding:0 8px;border-radius:var(--r-s);background:var(--s2)}
+html[data-side="women"] .nextb-d{background:var(--s3)}
+.nextb-d b{font-weight:620;font-size:17px;letter-spacing:-.02em;}
+.nextb-d span{font-weight:520;font-size:11.5px;color:var(--t2)}
+.nextb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nextb-t b{font-weight:600;font-size:16px;letter-spacing:-.012em}
+.nextb-t span{font-weight:480;font-size:13.5px;color:var(--t2);line-height:1.3}
+.weekb{flex-direction:column;align-items:stretch;gap:14px;padding:16px}
+.weekb .wk{justify-content:space-between}
+.weekb .wk i{width:34px;height:34px;font-size:12px}
+.weekb-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+
+.faces,.newsr{display:flex;gap:10px;overflow-x:auto;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-inline:var(--pad)}
+.face{flex:none;width:112px;display:flex;flex-direction:column;gap:2px;text-align:left;scroll-snap-align:start}
+.face-ph{width:112px;height:140px;border-radius:var(--r-m);overflow:hidden;background:var(--s2);margin-bottom:6px}
+.face-ph img{object-position:50% 18%}
+.face b{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.face span{font-weight:480;font-size:12.5px;color:var(--t2)}
+.newsc{flex:none;width:236px;display:flex;flex-direction:column;gap:3px;text-align:left;scroll-snap-align:start}
+.newsc-ph{width:236px;height:140px;border-radius:var(--r-m);overflow:hidden;background:var(--s2);margin-bottom:6px}
+.newsc-ph em{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin:16px;font-style:normal;font-weight:520;font-size:15px;line-height:1.35;color:var(--t2);text-align:left}
+.newsc b{font-weight:600;font-size:15px;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.newsc span{font-weight:480;font-size:12.5px;color:var(--t2)}
+@media (max-width:370px){.say .t-title{font-size:27px}.weekb .wk i{width:30px;height:30px}}

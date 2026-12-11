@@ -1,0 +1,39 @@
+/* Пропуск: карта с кодом. Чёрная половина — клубная карта, светлая — код. */
+.pass-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pass-head .sheet-x{position:relative;right:auto;top:auto;flex:none}
+.pass-head p{margin-top:3px}
+.pass-obj{border-radius:var(--r-xl);overflow:hidden;background:#1C1A16;color:#F6F3EC;box-shadow:inset 0 0 0 1px rgba(246,243,236,.1)}
+html[data-side="women"] .pass-obj{background:#141310;box-shadow:none}
+.pass-obj.is-yellow{background:var(--y);color:#141310;box-shadow:none}
+.pass-top{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.pass-top .logo{width:54px;flex:none}
+.pass-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pass-who b{font-weight:600;font-size:18px;letter-spacing:-.02em}
+.pass-who span{font-weight:500;font-size:13px;opacity:.62}
+.pass-top em{flex:none;font-style:normal;font-weight:540;font-size:13px;opacity:.62;text-align:right}
+.pass-top em b{display:block;font-weight:600;font-size:24px;letter-spacing:-.04em;line-height:1;opacity:1;color:inherit}
+.pass-top em:has(b){opacity:1}
+.pass-top em:has(b){color:rgba(246,243,236,.62)}
+.pass-top em b{color:#F6F3EC}
+.pass-qr{position:relative;display:grid;place-items:center;width:calc(100% - 12px);margin:0 6px 6px;padding:22px;border-radius:calc(var(--r-xl) - 6px);background:#F8F5EF;color:#141310}
+.pass-obj.is-yellow .pass-qr{background:#FFFDF2}
+.pass-qr .qr{width:min(66vw,272px);height:min(66vw,272px);display:block;transition:opacity .25s,transform .4s var(--e-out)}
+.pass-ok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;transform:scale(.94);transition:opacity .25s,transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.pass-ok .ic{width:56px;height:56px;padding:13px;border-radius:50%;background:#141310;color:var(--y);margin-bottom:8px}
+.pass-ok b{font-weight:620;font-size:20px;letter-spacing:-.02em}
+.pass-ok span{font-weight:500;font-size:14px;opacity:.6}
+.pass-qr.is-ok .qr{opacity:.06;transform:scale(.96)}
+.pass-qr.is-ok .pass-ok{opacity:1;transform:none}
+.pass-qr.is-down{transform:none}
+.pass-code{display:flex;align-items:center;gap:14px;margin-top:16px}
+.pass-code .t-num{display:block;font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pass-code .t-num i{display:inline-block;width:.28em}
+.pass-code span.t-foot{display:block;margin-top:3px}
+.pass-ring{position:relative;flex:none;width:44px;height:44px}
+.pass-ring .ring{transform:rotate(0)}
+.pass-ring i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;color:var(--t2)}
+.pass-net{display:flex;align-items:center;gap:8px;margin-top:14px}
+.pass-net .ic{width:16px;height:16px}
+.sheet.pass .sheet-foot{padding-top:4px}
+@media (max-height:780px){.pass-qr{padding:18px}.pass-qr .qr{width:min(58vw,224px);height:min(58vw,224px)}}
+@media (max-height:700px){.pass-qr{padding:16px}.pass-qr .qr{width:min(50vw,190px);height:min(50vw,190px)}.pass-code{margin-top:12px}}

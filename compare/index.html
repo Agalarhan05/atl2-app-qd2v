@@ -3,20 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0F0E0C">
-<title>Atletica 2: сравнение</title>
+<title>Atletica: два варианта приложения</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../pwa/favicon-32.png">
 <style>
-  html,body{margin:0;height:100%;background:#0F0E0C;color:#F4F0EA;font-family:system-ui,-apple-system,sans-serif}
-  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);text-align:center}
-  h1{margin:0;font-size:26px;color:#FDDF40}
-  p{margin:0;opacity:.7;font-size:15px}
+:root{--bg:#0F0E0C;--s1:#181613;--s2:#211E1A;--line:#2B2722;--fg:#F4F0EA;--t2:#A8A295;--t3:#6F6A60;--y:#FDDF40;--k:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Onest",system-ui,sans-serif;font-weight:500;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.page{height:100%;display:grid;grid-template-columns:minmax(250px,320px) 1fr minmax(260px,330px);gap:clamp(20px,2.6vw,48px);padding:clamp(22px,3.6vh,40px) clamp(22px,2.8vw,48px)}
+.col{display:flex;flex-direction:column;min-height:0}
+.logo{width:124px;height:auto;display:block}
+h1{margin-top:clamp(16px,3.4vh,40px);font-size:clamp(24px,2.1vw,32px);line-height:1.1;font-weight:620;letter-spacing:-.035em}
+h1 span{display:block;color:var(--t3)}
+.lead{margin-top:14px;color:var(--t2);max-width:34ch}
+.lbl{margin-top:clamp(14px,2.6vh,26px);font-size:13px;font-weight:600;color:var(--t3)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.seg button{padding:9px 14px;border-radius:999px;background:var(--s1);font-size:14px;font-weight:560;color:var(--t2);transition:background-color .18s,color .18s,transform .12s}
+.seg button:hover{color:var(--fg)}
+.seg button:active{transform:scale(.97)}
+.seg button.is-on{background:var(--fg);color:#141310}
+.try{margin-top:9px;list-style:none;color:var(--t2);font-size:14px}
+.try li{padding:5px 0;border-bottom:1px solid var(--line)}
+.try li:last-child{border:0}
+.try b{color:var(--fg);font-weight:600}
+.qrs{margin-top:auto;display:flex;gap:18px;padding-top:18px}
+.qr{display:flex;gap:12px;align-items:center}
+.qr i{display:block;width:70px;height:70px;padding:6px;background:var(--fg);color:#141310;border-radius:10px;flex:none}
+.qr svg{display:block;width:100%;height:100%}
+.qr b{display:block;font-size:14px;font-weight:600}
+.qr span{display:block;margin-top:2px;font-size:12px;color:var(--t2);line-height:1.35;max-width:15ch}
+.phones{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,56px);min-width:0;min-height:0}
+.ph{flex:none;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ph-name{font-size:14px;font-weight:600;color:var(--t2);text-align:center}
+.ph-name span{display:block;font-size:12px;font-weight:500;color:var(--t3);margin-top:1px}
+.dev{position:relative;background:#050505;padding:calc(11px*var(--k));border-radius:calc(58px*var(--k));box-shadow:0 0 0 1.5px #3a362f,0 40px 80px rgba(0,0,0,.5)}
+.dev::before{content:"";position:absolute;left:50%;top:calc(22px*var(--k));width:calc(108px*var(--k));height:calc(31px*var(--k));margin-left:calc(-54px*var(--k));border-radius:99px;background:#050505;z-index:2;pointer-events:none}
+.dev::after{content:"";position:absolute;left:50%;bottom:calc(19px*var(--k));width:calc(134px*var(--k));height:calc(5px*var(--k));margin-left:calc(-67px*var(--k));border-radius:99px;background:rgba(244,240,234,.85);z-index:2;pointer-events:none;mix-blend-mode:difference}
+.scr{overflow:hidden;position:relative;background:var(--bg);border-radius:calc(47px*var(--k))}
+.scr iframe{display:block;border:0;background:var(--bg);transform-origin:0 0}
+.led{background:var(--s1);border-radius:24px;padding:22px 22px 8px;display:flex;flex-direction:column;min-height:0;margin-top:clamp(0px,6vh,64px);max-height:calc(100% - clamp(0px,6vh,64px) - 70px)}
+.led h2{font-size:14px;font-weight:600;color:var(--t2)}
+.led-sum{margin-top:6px;font-size:clamp(34px,3vw,46px);font-weight:620;letter-spacing:-.045em;line-height:1.05}
+.led-sum small{font-size:.5em;font-weight:560;letter-spacing:-.02em;color:var(--t2);margin-left:.18em}
+.led-sub{margin-top:4px;color:var(--t2);font-size:14px;min-height:20px}
+.led-list{margin-top:14px;overflow:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.led-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.led-row time{flex:none;width:40px;font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}
+.led-row p{flex:1;min-width:0;font-size:14px;font-weight:500}
+.led-row b{flex:none;font-weight:600;font-size:14px;color:var(--y);white-space:nowrap}
+.led-empty{padding:14px 0 18px;border-top:1px solid var(--line);color:var(--t2);font-size:14px}
+.led-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 0 8px;border-top:1px solid var(--line);font-size:12px;color:var(--t3)}
+.led-foot button{color:var(--t2);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:10px;font-size:12px;color:var(--t3)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.led-row{animation:none}}
+@media (max-width:1180px){body{overflow:auto}.page{grid-template-columns:1fr;height:auto}.phones{flex-wrap:wrap;padding:16px 0}.qrs{margin-top:24px}.led{margin-top:0;max-height:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Atletica 2: сравнение</h1>
-  <p>Страница сравнения появится здесь.</p>
-</main>
+<div class="page">
+  <div class="col">
+    <img class="logo" id="logo" alt="Atletica">
+    <h1>Два варианта рядом <span>Оба живые: нажимайте мышкой, как пальцем</span></h1>
+    <div class="lbl">Кто открывает приложение</div>
+    <div class="seg" id="who">
+      <button data-demo="guest">Новый гость</button>
+      <button data-demo="regular" class="is-on">Постоянный клиент</button>
+      <button data-demo="ending">Срок на исходе</button>
+      <button data-demo="frozen">На паузе</button>
+    </div>
+    <div class="seg" id="side">
+      <button data-side="men" class="is-on">Мужской зал</button>
+      <button data-side="women">Женский зал</button>
+    </div>
+    <div class="lbl">Что сравнить за пять минут</div>
+    <ol class="try">
+      <li><b>Пропуск.</b> Сколько движений до кода у двери</li>
+      <li><b>Покупка.</b> Пройдите гостем от главного экрана до готовой карты</li>
+      <li><b>Клубы.</b> Карта города и «Когда пойду»</li>
+      <li><b>Пауза.</b> Поставьте абонемент на паузу и посмотрите на даты</li>
+      <li><b>Форма.</b> Проведите пальцем по графикам</li>
+    </ol>
+    <div class="qrs">
+      <div class="qr"><i id="qr-app"></i><div><b>iPhone</b><span>Камера → Safari → «На экран Домой»</span></div></div>
+      <div class="qr"><i id="qr-apk"></i><div><b>Samsung</b><span>Камера → скачать и установить</span></div></div>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="ph"><div class="dev"><div class="scr" id="scr-1"><iframe id="f-1" title="Первый вариант приложения" allow="clipboard-write; web-share"></iframe></div></div><div class="ph-name">Вариант 1<span>первая версия</span></div></div>
+    <div class="ph"><div class="dev"><div class="scr" id="scr-2"><iframe id="f-2" title="Второй вариант приложения" allow="clipboard-write; web-share; geolocation"></iframe></div></div><div class="ph-name">Вариант 2<span>новая версия</span></div></div>
+  </div>
+  <div class="col">
+    <div class="led">
+      <h2>Что получил клуб через приложение</h2>
+      <div class="led-sum"><span id="sum">0</span><small>₽</small></div>
+      <div class="led-sub" id="sub"></div>
+      <div class="led-list" id="list"></div>
+      <div class="led-foot"><span>Считается по действиям во втором телефоне</span><button id="reset">Обнулить</button></div>
+    </div>
+    <p class="note">QR слева ведут на второй вариант. Клиент вымышленный, деньги не списываются. Клубы, цены, тренеры и расписание настоящие.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search);
+  var V1 = Q.get('v1') || 'https://agalarhan05.github.io/atl-app-6ek1/';
+  var V2 = Q.get('app') || new URL('../', location.href).href;
+  var W = 390, H = 844, KEY = 'atletica2.compare.ledger';
+  var demo = 'regular', side = 'men';
+
+  // шрифт и логотип берём у второго варианта
+  var st = document.createElement('style');
+  st.textContent = '@font-face{font-family:"Onest";font-weight:300 900;font-display:swap;src:url(' + V2 + 'fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}' +
+    '@font-face{font-family:"Onest";font-weight:300 900;font-display:swap;src:url(' + V2 + 'fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2212,U+FEFF,U+FFFD}';
+  document.head.appendChild(st);
+  document.getElementById('logo').src = V2 + 'brand/wordmark.svg';
+
+  function src(n, withDemo) {
+    var q = 'ns=cmp&sat=54&sab=30' + (side === 'women' ? '&side=women' : '') + (withDemo ? '&demo=' + demo : '');
+    return n === 1 ? V1 + '?web=1&' + q : V2 + '?' + q;
+  }
+  function load(withDemo) { document.getElementById('f-1').src = src(1, withDemo); document.getElementById('f-2').src = src(2, withDemo); }
+  function fit() {
+    var wide = innerWidth > 1180, phones = document.querySelector('.phones');
+    var availH = wide ? innerHeight - 150 : 760, availW = wide ? phones.clientWidth - 24 : innerWidth - 48;
+    var k = Math.min(1, availH / H, wide ? availW / (W * 2 + 70) : availW / W);
+    document.documentElement.style.setProperty('--k', k.toFixed(4));
+    [1, 2].forEach(function (n) {
+      var f = document.getElementById('f-' + n), s = document.getElementById('scr-' + n);
+      f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.transform = 'scale(' + k + ')';
+      s.style.width = W * k + 'px'; s.style.height = H * k + 'px';
+    });
+  }
+  fit(); addEventListener('resize', fit);
+  load(true);
+  function pick(box, attr, fn) {
+    document.getElementById(box).addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      fn(b.dataset[attr]); load(true);
+    });
+  }
+  pick('who', 'demo', function (v) { demo = v; });
+  pick('side', 'side', function (v) { side = v; });
+
+  // лента «что получил клуб»: второй вариант сообщает о каждом действии, которое раньше делал администратор
+  var led = []; try { led = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { }
+  var shown = 0, raf = 0;
+  function num(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function words(n, a, b, c) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function paint() {
+    var total = led.reduce(function (a, e) { return a + (e.amount || 0); }, 0), other = led.filter(function (e) { return !e.amount; }).length;
+    cancelAnimationFrame(raf);
+    var from = shown, t0 = performance.now();
+    (function step(t) { var p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); shown = from + (total - from) * e; document.getElementById('sum').textContent = num(shown); if (p < 1) raf = requestAnimationFrame(step); })(t0);
+    document.getElementById('sub').textContent = led.length ? (other ? 'и ' + other + ' ' + words(other, 'действие', 'действия', 'действий') + ' без администратора' : 'без администратора и без звонков') : '';
+    document.getElementById('list').innerHTML = led.length ? led.map(function (e) {
+      var d = new Date(e.at || Date.now()), hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      return '<div class="led-row"><time>' + hh + '</time><p>' + esc(e.title) + '</p>' + (e.amount ? '<b>+' + num(e.amount) + ' ₽</b>' : '') + '</div>';
+    }).join('') : '<div class="led-empty">Купите абонемент, продлите, запишитесь к тренеру или позовите гостя во втором телефоне. Каждое такое действие появится здесь.</div>';
+  }
+  addEventListener('message', function (e) {
+    var m = e.data; if (!m || m.atl2 !== 'gain' || e.source !== document.getElementById('f-2').contentWindow) return;
+    led.unshift({ at: Date.now(), kind: String(m.kind || ''), title: String(m.title || '').slice(0, 140), amount: Math.max(0, +m.amount || 0) });
+    led = led.slice(0, 60);
+    try { localStorage.setItem(KEY, JSON.stringify(led)); } catch (x) { }
+    paint();
+  });
+  document.getElementById('reset').addEventListener('click', function () { led = []; try { localStorage.removeItem(KEY); } catch (x) { } paint(); });
+  paint();
+
+  var s = document.createElement('script'); s.src = V2 + 'vendor/qrcode.js';
+  s.onload = function () {
+    function qr(el, text) {
+      var q = qrcode(0, 'M'); q.addData(text); q.make();
+      var n = q.getModuleCount(), d = '';
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      document.getElementById(el).innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="currentColor" d="' + d + '"/></svg>';
+    }
+    var pub = /^https:/.test(V2) ? V2 : 'https://agalarhan05.github.io/atl2-app-qd2v/';
+    qr('qr-app', pub); qr('qr-apk', pub + 'get/');
+  };
+  document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>

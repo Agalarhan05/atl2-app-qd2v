@@ -1,0 +1,176 @@
+/* «Форма»: своя история в зале. Плавные линии, круги и дуги; жёлтая точка — только «сейчас / эта неделя». */
+.fm{padding-top:var(--sat)}
+.fm-top{display:flex;align-items:center;height:56px;padding:0 10px 0 var(--pad)}
+.fm-top .t-head{color:var(--t2)}
+.fm-say{padding-top:4px}
+.fm-body>.sec:first-child{margin-top:24px}
+.fm-body>.fm-act+.sec{margin-top:28px}
+.fm-empty .group+*{margin-top:0}
+.fm .sec{margin-top:40px}
+.fm-h{color:var(--t2);font-weight:560;font-size:15px;margin-bottom:8px}
+.fm .t-title2{font-size:23px}
+.fm .t-title2 .c-3{color:var(--t3)}
+.fm-big{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.fm-big b{font-weight:600;font-size:60px;line-height:.95;letter-spacing:-.05em}
+.fm-big span{font-weight:560;font-size:19px;letter-spacing:-.015em;color:var(--t1)}
+.fm-read{margin-top:6px;min-height:21px;transition:color .15s}
+.fm-read.is-live,.fm-week-t .is-live{color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-chart{margin-top:16px;touch-action:pan-y;position:relative}
+.fm-svg{display:block;overflow:visible}
+
+/* общий почерк графиков */
+.fm-base{stroke:var(--line-2);stroke-width:1}
+.fm-area{fill:var(--s2)}
+html[data-side="women"] .fm-area{fill:var(--s3)}
+.fm-line{fill:none;stroke:var(--t2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fm-line.is-strong{stroke:var(--t1);stroke-width:2.4}
+.fm-prev{fill:none;stroke:var(--t3);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:none}
+.fm-ax{font-size:11px;font-weight:540;fill:var(--t3);font-variant-numeric:tabular-nums}
+.fm-ax.is-strong{fill:var(--t1)}
+.fm-goalline{stroke:var(--t3);stroke-width:1;stroke-dasharray:2 4;stroke-linecap:round}
+.fm-cur{stroke:var(--t1);stroke-width:1.2}
+.fm-cdot{fill:var(--t1);stroke:var(--bg);stroke-width:2.5}
+.fm-pdot{fill:var(--t3);stroke:var(--bg);stroke-width:2.5}
+.fm-now{fill:var(--y);stroke:var(--bg);stroke-width:3}
+html[data-side="women"] .fm-now{stroke:var(--ink);stroke-width:1.6}
+.fm-ring-pick{fill:none;stroke:var(--t1);stroke-width:1.6}
+.fm-run{fill:var(--s4)}
+.fm-run.is-cur{fill:var(--t1)}
+.fm-pause{fill:none;stroke:var(--t3);stroke-width:1.3}
+
+/* 1. неделя и цель */
+.fm-week{background:var(--s1);border-radius:var(--r-l);margin-left:var(--pad);margin-right:var(--pad);padding:18px 16px 4px}
+html[data-side="women"] .fm-week{background:var(--s2)}
+.fm-week-top{display:flex;align-items:center;gap:16px}
+.fm-ring{position:relative;flex:none;width:104px;height:104px}
+.fm-seg{fill:none;stroke:var(--s3);stroke-width:9;stroke-linecap:round}
+html[data-side="women"] .fm-seg{stroke:var(--s3)}
+.fm-seg.is-on{stroke:var(--t1)}
+.fm-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.fm-ring-c b{font-weight:600;font-size:38px;letter-spacing:-.045em}
+.fm-ring-c em{font-style:normal;font-weight:540;font-size:12.5px;color:var(--t2);margin-top:3px}
+.fm-week-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.fm-week-t .t-head{font-size:18px;line-height:1.24;text-wrap:balance}
+.fm-week-t .t-foot{font-size:13.5px}
+.fm-week-t .is-live{color:var(--t1)}
+.fm-days{display:flex;margin-top:18px;touch-action:pan-y}
+.fm-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;padding-bottom:10px}
+.fm-day i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:580;font-size:14px;color:var(--t3);background:var(--s2);transition:transform .2s var(--e-out),box-shadow .15s;}
+html[data-side="women"] .fm-day i{background:var(--s3)}
+.fm-day.is-on i,html[data-side="women"] .fm-day.is-on i{background:var(--t1);color:var(--bg)}
+.fm-day.is-future i,html[data-side="women"] .fm-day.is-future i{background:none;box-shadow:inset 0 0 0 1.2px var(--line-2);color:var(--t3)}
+.fm-day em{font-style:normal;font-weight:520;font-size:11.5px;color:var(--t3)}
+.fm-day.is-today em{color:var(--t1)}
+.fm-day.is-today::after{content:"";position:absolute;bottom:0;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--y)}
+html[data-side="women"] .fm-day.is-today::after{box-shadow:0 0 0 1.4px var(--ink)}
+.fm-day.is-pick i{transform:scale(1.12);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--t1)}
+.fm-day.is-future.is-pick i{box-shadow:inset 0 0 0 1.2px var(--line-2),0 0 0 2px var(--bg),0 0 0 3.5px var(--t1)}
+.fm-goal{display:flex;align-items:center;justify-content:space-between;width:calc(100% + 32px);margin:6px -16px 0;min-height:52px;padding:0 16px;border-top:1px solid var(--line);font-weight:540;font-size:15px;color:var(--t1);border-radius:0 0 var(--r-l) var(--r-l)}
+.fm-goal.is-down{background:var(--s2);transform:none}
+html[data-side="women"] .fm-goal.is-down{background:var(--s3)}
+
+/* 3. часы */
+.fm-dial{position:relative;margin:14px auto 0;touch-action:pan-y}
+.fm-dial .fm-svg{position:absolute;inset:0}
+.fm-dial-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:1;line-height:1.1}
+.fm-dial-c b{font-weight:600;font-size:24px;letter-spacing:-.03em;}
+.fm-dial-c em{font-style:normal;font-weight:520;font-size:12px;color:var(--t2);margin-top:2px}
+.fm-blob{fill:var(--t1);opacity:.1}
+html[data-side="women"] .fm-blob{opacity:.08}
+.fm-blob-l{fill:none;stroke:var(--t1);stroke-width:1.8;stroke-linejoin:round}
+.fm-tick{fill:var(--t4)}
+.fm-peak{fill:var(--t1);stroke:var(--bg);stroke-width:2.5}
+.fm-wedge{fill:var(--t1);fill-opacity:.16}
+html[data-side="women"] .fm-wedge{fill:var(--ink)}
+.fm-wds{display:flex;margin-top:10px;touch-action:pan-y}
+.fm-wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fm-wd i{width:40px;height:40px;display:grid;place-items:center}
+.fm-wd b{display:block;border-radius:50%;background:var(--t3);transition:transform .2s var(--e-out)}
+.fm-wd.is-top b{background:var(--t1)}
+.fm-wd em{font-style:normal;font-weight:520;font-size:11.5px;color:var(--t3)}
+.fm-wd.is-top em{color:var(--t1)}
+.fm-wd.is-pick b{transform:scale(1.15);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--t1)}
+
+/* 4. месяц против прошлого: карточка-поверхность, чтобы ритм страницы не был одинаковым */
+.fm-month{background:var(--s1);border-radius:var(--r-l);margin-left:var(--pad);margin-right:var(--pad);padding:18px 16px 16px}
+html[data-side="women"] .fm-month{background:var(--s2)}
+.fm-legend{display:flex;gap:18px;margin-top:8px;font-weight:520;font-size:12.5px;color:var(--t2)}
+.fm-legend span{display:flex;align-items:center;gap:7px}
+.fm-legend i{width:16px;height:2px;border-radius:1px;background:var(--t3)}
+.fm-legend i.is-cur{height:3px;background:var(--t1)}
+
+/* 2. недели бусинами */
+.fm-bead{fill:var(--t3)}
+.fm-bead.is-goal{fill:var(--t1)}
+.fm-bead.fm-now{fill:var(--y);stroke:var(--bg);stroke-width:1.5}
+html[data-side="women"] .fm-bead.fm-now{stroke:var(--ink);stroke-width:1}
+.fm-col{fill:var(--s2)}
+html[data-side="women"] .fm-col{fill:var(--s3)}
+.fm-hole{fill:var(--bg);stroke:var(--line-2);stroke-width:1}
+
+/* 5. год */
+.fm-yd{fill:var(--t1)}
+.fm-y0{fill:var(--t4)}
+
+/* 6. обычная тренировка */
+.fm-dd{fill:var(--t3)}
+.fm-dd.is-long{fill:var(--t1)}
+.fm-dd.fm-now{fill:var(--y);stroke:var(--bg);stroke-width:1.5}
+html[data-side="women"] .fm-dd.fm-now{stroke:var(--ink);stroke-width:1}
+.fm-med{stroke:var(--t1);stroke-width:1.4}
+
+/* 7. рубежи */
+.fm-mk-list{display:flex;flex-direction:column}
+.fm-mk{display:flex;align-items:center;gap:14px;padding:9px 0}
+.fm-mk+.fm-mk{border-top:1px solid var(--line)}
+.fm-mk-r{position:relative;flex:none;width:46px;height:46px;display:grid;place-items:center}
+.fm-mk-r .fm-svg{position:absolute;inset:0}
+.fm-mk-r b{position:relative;font-weight:620;font-size:14px;letter-spacing:-.02em}
+.fm-mk-bg{fill:none;stroke:var(--s3);stroke-width:3}
+.fm-mk-fg{fill:none;stroke:var(--t2);stroke-width:2;stroke-linecap:round}
+.fm-mk.is-next .fm-mk-fg{stroke:var(--t1);stroke-width:3}
+.fm-mk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fm-mk-t b{font-weight:580;font-size:16px;letter-spacing:-.012em}
+.fm-mk-t span{font-weight:480;font-size:13.5px;color:var(--t2)}
+.fm-mk.is-next .fm-mk-t span{color:var(--t1)}
+.fm-more{margin-top:4px;min-height:44px;font-weight:540;font-size:15px;color:var(--t2)}
+
+/* 8. цена */
+.fm-cost .t-title2{font-size:21px}
+
+/* 9. итог месяца */
+.fm-mentry{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;border-radius:var(--r-l);background:var(--s1);text-align:left}
+html[data-side="women"] .fm-mentry{background:var(--s2)}
+.fm-mthumb{flex:none;width:44px;height:64px;border-radius:8px;background:var(--bg);display:grid;place-items:end start;padding:7px;color:var(--t1);box-shadow:inset 0 0 0 1px var(--line-2)}
+.fm-mthumb .logo{width:20px}
+.fm-mentry-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fm-mentry-t b{font-weight:600;font-size:16px}
+.fm-mentry-t span{font-weight:480;font-size:13.5px;color:var(--t2)}
+.fm-mentry-ic{flex:none;width:22px;height:22px;color:var(--t2)}
+.fm-msheet .sheet-head{padding-bottom:10px}
+.fm-mseg{margin-top:12px}
+.fm-card-wrap{display:flex;justify-content:center}
+.fm-card{display:block;height:min(52vh,440px);aspect-ratio:9/16;border-radius:18px;box-shadow:0 0 0 1px var(--line-2),var(--shadow-float)}
+.fm-mopt{margin-top:16px}
+.btn.is-busy{opacity:.6}
+
+/* лист цели */
+.fm-gpick{display:flex;justify-content:space-between;gap:6px;margin-top:4px}
+.fm-gn{width:50px;height:50px;border-radius:50%;background:var(--s2);font-weight:600;font-size:19px;color:var(--t1);display:grid;place-items:center;text-align:center;transition:background .18s,color .18s,transform .2s var(--e-out)}
+html[data-side="women"] .fm-gn{background:var(--s3)}
+.fm-gn.is-on,html[data-side="women"] .fm-gn.is-on{background:var(--t1);color:var(--bg)}
+.fm-gn.is-down{transform:scale(.92)}
+.fm-gwhy{margin-top:20px;min-height:44px;text-wrap:pretty}
+.fm-gwhy2{margin-top:6px;min-height:40px}
+
+/* мало данных */
+.fm-soon{padding:14px 16px;border-radius:var(--r-m);background:var(--s1)}
+html[data-side="women"] .fm-soon{background:var(--s2)}
+html[data-side="women"] .fm-empty .group{background:var(--s2)}
+
+@media (max-width:370px){.fm-big b{font-size:52px}.fm-ring{width:92px;height:92px}.fm-ring svg{width:92px;height:92px}.fm-day i{width:32px;height:32px}.fm-gn{width:44px;height:44px}}
+
+/* первый показ: бусины недель и точки года появляются волной, один раз */
+@keyframes fmPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.fm-anim .fm-bead,.fm-anim .fm-yd{transform-box:fill-box;transform-origin:center;animation:fmPop .5s var(--e-out) both;animation-delay:calc(var(--i) * 22ms + .15s)}
+.fm-anim .fm-yd{animation-delay:calc(var(--i) * 45ms + .1s)}

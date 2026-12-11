@@ -1,0 +1,97 @@
+/* Детали, общие для экранов: клубная карта, циферблат дня, лента дня, кольца, фото, значки. */
+
+.ic{width:24px;height:24px;flex:none}
+.logo{display:block;height:auto}
+
+/* ── клубная карта: предмет из брендбука (86×54 мм). Карта только едет и масштабируется: логотип не наклоняется. */
+.ccard{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:86/54;width:100%;border-radius:var(--r-l);padding:20px 20px 22px;overflow:hidden;
+  background:var(--card-bg);color:var(--card-fg);text-align:left;transition:transform .3s var(--e-out);
+  --card-bg:#1C1A16;--card-fg:#F6F3EC;--card-2:rgba(246,243,236,.6);--card-line:rgba(246,243,236,.1);--card-logo:#F6F3EC}
+.ccard::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--card-line);pointer-events:none}
+html[data-side="women"] .ccard-black{--card-bg:#141310;--card-line:transparent}
+.ccard-yellow{--card-bg:var(--y);--card-fg:#141310;--card-2:rgba(20,19,16,.62);--card-line:transparent;--card-logo:#141310}
+.ccard-ghost{--card-bg:transparent;--card-fg:var(--t1);--card-2:var(--t2);--card-line:var(--line-2);--card-logo:var(--t3)}
+.ccard-ghost::after{box-shadow:none;border:1.5px dashed var(--line-2)}
+.ccard.is-frozen{--card-logo:var(--card-2)}
+.ccard.is-down{transform:scale(.975)}
+.ccard-top{display:flex;justify-content:space-between;align-items:flex-start}
+.ccard .logo{width:27%;color:var(--card-logo)}
+/* свет проходит по карте: один раз при появлении. Карта при этом неподвижна. */
+.ccard::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:46%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.075) 45%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.075) 55%,transparent);transform:translateX(-140%) skewX(-18deg);pointer-events:none}
+.ccard.is-lit::before{animation:cardLight 1.5s cubic-bezier(.3,.6,.3,1) .15s both}
+@keyframes cardLight{to{transform:translateX(340%) skewX(-18deg)}}
+.ccard-ghost::before,.ccard-yellow::before{display:none}
+.ccard-note{font-weight:540;font-size:13px;color:var(--card-2);padding-top:2px}
+.ccard-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ccard-who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ccard-who b{font-weight:600;font-size:20px;letter-spacing:-.02em;line-height:1.15}
+.ccard-who span{font-weight:500;font-size:13.5px;color:var(--card-2);line-height:1.3}
+.ccard-num{display:flex;align-items:baseline;gap:6px;flex:none}
+.ccard-num b{font-weight:600;font-size:46px;line-height:.9;letter-spacing:-.05em}
+.ccard-num span{font-weight:540;font-size:14px;color:var(--card-2)}
+.ccard-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--card-line)}
+.ccard-bar i{display:block;height:100%;background:var(--card-logo);transform-origin:0 50%;transition:transform 1s var(--e-out)}
+.ccard-s{aspect-ratio:auto;padding:14px 16px}
+
+/* ── циферблат дня */
+.dial{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1;touch-action:pan-y}
+.dial-svg{display:block;width:100%;height:100%;overflow:visible}
+.dial-bar{stroke:var(--t3);stroke-width:3;stroke-linecap:round;transition:stroke .2s}
+.dial-bar.l1{stroke:var(--t2)}
+.dial-bar.l2{stroke:var(--t1)}
+.dial-bar.is-past{stroke:var(--t4)}
+.dial-t{font-size:11px;font-weight:540;fill:var(--t3);text-anchor:middle;font-variant-numeric:tabular-nums}
+.dial-needle{stroke:var(--t1);stroke-width:2;stroke-linecap:round}
+.dial-knob{fill:var(--y);stroke:var(--bg);stroke-width:3}
+html[data-side="women"] .dial-knob{stroke:var(--ink);stroke-width:2}
+.dial-hand{transition:opacity .2s}
+.dial-c{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+@keyframes dialIn{from{opacity:0;stroke-dashoffset:40}to{opacity:1;stroke-dashoffset:0}}
+.dial-bar{stroke-dasharray:60;animation:dialIn .5s var(--e-out) both;animation-delay:calc(var(--i) * 7ms)}
+
+/* ── лента дня */
+.darea{position:relative;touch-action:pan-y;padding-bottom:2px}
+.darea-svg{display:block;width:100%;height:112px;overflow:visible}
+.darea-fill{fill:var(--s2)}
+.darea-fill.is-past{fill:var(--s3)}
+html[data-side="women"] .darea-fill{fill:var(--s3)}
+html[data-side="women"] .darea-fill.is-past{fill:var(--s4)}
+.darea-line{fill:none;stroke:var(--t2);stroke-width:2}
+.darea-now{stroke:var(--t1);stroke-width:1.5}
+.darea-cur{stroke:var(--t1);stroke-width:1.5;stroke-dasharray:3 3}
+.darea-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px var(--bg)}
+html[data-side="women"] .darea-dot{box-shadow:0 0 0 2px var(--ink)}
+.darea-x{position:absolute;left:0;right:0;bottom:0;height:16px}
+.darea-x span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:540;color:var(--t3);font-variant-numeric:tabular-nums}
+.darea-x span:first-child{transform:none}.darea-x span:last-child{transform:translateX(-100%)}
+
+/* ── кольцо */
+.ring-bg{stroke:var(--s3)}
+.ring-fg{stroke:var(--acc)}
+.ring{transform:rotate(0deg)}
+
+/* ── фото */
+.ph{background:var(--s2);object-fit:cover;width:100%;height:100%}
+
+/* ── аватар и колокольчик */
+.ava{flex:none;width:40px;height:40px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-weight:620;font-size:16px;color:var(--t1);transition:transform .2s var(--e-out)}
+.ava.is-down{transform:scale(.9)}
+.bellb{position:relative}
+.bellb.has-dot::after{content:"";position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2.5px var(--bg)}
+html[data-side="women"] .bellb.has-dot::after{background:var(--ink)}
+
+/* строка «спросить клуб» */
+.ask{flex:1;min-width:0;height:40px;border-radius:20px;background:var(--s1);display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--t3);font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;transition:transform .2s var(--e-out),background .15s}
+html[data-side="women"] .ask{background:var(--s3)}
+.ask.is-down{transform:scale(.98);background:var(--s2)}
+.ask .ic{width:18px;height:18px}
+
+/* неделя точками */
+.wk{display:flex;gap:6px;align-items:center}
+.wk i{width:26px;height:26px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:560;color:var(--t3)}
+html[data-side="women"] .wk i{background:var(--s3)}
+.wk i.is-on,html[data-side="women"] .wk i.is-on{background:var(--t1);color:var(--bg)}
+.wk i.is-today{box-shadow:inset 0 0 0 1.5px var(--t2)}
+.wk i.is-on.is-today{box-shadow:none;background:var(--y);color:var(--ink)}
+
+.ava::before{content:"";position:absolute;inset:-4px}

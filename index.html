@@ -1,9 +1,12 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-side="men">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
-<title>Atletica 2</title>
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="color-scheme" content="dark light">
+<title>Atletica</title>
 <!-- PWA:BEGIN -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0F0E0C">
@@ -30,32 +33,48 @@
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-iphone-8plus-1242x2208.png">
 <script src="js/pwa-register.js" defer></script>
 <!-- PWA:END -->
-<style>
-  html, body { margin: 0; height: 100%; background: #0F0E0C; color: #F4F0EA;
-    font-family: system-ui, -apple-system, sans-serif; -webkit-user-select: none; user-select: none;
-    -webkit-touch-callout: none; overscroll-behavior: none; }
-  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-    padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom); box-sizing: border-box; text-align: center; }
-  h1 { font-size: 30px; letter-spacing: 0.01em; margin: 0; color: #FDDF40; font-weight: 700; }
-  p { margin: 0; font-size: 15px; opacity: .75; }
-  #log { font: 12px/1.5 monospace; opacity: .55; white-space: pre-wrap; min-height: 4em; }
-</style>
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/kit.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/pass.css">
+<link rel="stylesheet" href="css/buy.css">
+<link rel="stylesheet" href="css/clubs.css">
+<link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="css/form.css">
+<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/welcome.css">
+<script>
+  // сторона и платформа ставятся до первой отрисовки, чтобы не мигнула чужая тема
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), ns = q.get('ns') || '', k = 'atletica2.app' + (/^[a-z0-9]{1,8}$/.test(ns) ? '.' + ns : '');
+      var s = JSON.parse(localStorage.getItem(k) || 'null'), side = q.get('side') || (s && s.user && s.user.side) || 'men';
+      document.documentElement.dataset.side = side === 'women' ? 'women' : 'men';
+      // в рамке телефона на странице сравнения поля под «чёлку» и полоску жеста задаются адресом
+      var sat = parseInt(q.get('sat'), 10), sab = parseInt(q.get('sab'), 10);
+      if (sat >= 0 && sat < 80) document.documentElement.style.setProperty('--sat', sat + 'px');
+      if (sab >= 0 && sab < 60) document.documentElement.style.setProperty('--sab', sab + 'px');
+    } catch (e) { }
+  })();
+</script>
 </head>
 <body>
-  <h1>Atletica 2 — каркас</h1>
-  <p>Время сборки: <span id="bt">2026-12-11 09:51</span></p>
-  <div id="log"></div>
-<script>
-  var log = function (s) { var el = document.getElementById('log'); el.textContent = s + '\n' + el.textContent; };
-  var P = (window.Capacitor && window.Capacitor.Plugins) || {};
-  var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  log((native ? 'оболочка' : 'браузер') + '; плагины: ' + ['App', 'Haptics', 'Keyboard', 'Share', 'Geolocation', 'StatusBar', 'SplashScreen']
-    .map(function (n) { return n + (P[n] ? '+' : '-'); }).join(' '));
-  if (/[?&]go=pass/.test(location.search)) log('ярлык PWA: go=pass');
-  if (P.App) {
-    P.App.addListener('appUrlOpen', function (ev) { log('appUrlOpen: ' + ev.url); });
-  }
-  if (P.SplashScreen) { P.SplashScreen.hide(); }
-</script>
+<div id="app">
+  <div id="stage">
+    <div id="root">
+      <div id="tabs"></div>
+      <nav id="dock" class="is-off" aria-label="Разделы"></nav>
+      <div id="stack"></div>
+    </div>
+  </div>
+  <div id="overlays"></div>
+  <div class="offline" id="offline" role="status"></div>
+</div>
+<noscript>Приложению нужен JavaScript.</noscript>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
